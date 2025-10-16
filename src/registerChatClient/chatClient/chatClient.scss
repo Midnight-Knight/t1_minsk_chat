@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+.ChatClient
+{
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr auto;
+}
+
+.BodyMessages {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16px;
+  padding-right: 16px;
+  &::-webkit-scrollbar
+  {
+    width: var(--scrollbar-width, 8px);
+  }
+
+  &::-webkit-scrollbar-track
+  {
+    background: var(--scrollbar-track, transparent);
+  }
+
+  &::-webkit-scrollbar-thumb
+  {
+    background: var(--scrollbar-thumb, #00adeb);
+    border-radius: var(--scrollbar-thumb-radius, 8px);
+    transition: 300ms background;
+  }
+
+  &::-webkit-scrollbar-thumb:hover
+  {
+    background: var(--scrollbar-thumb-hover, #0059aa);
+  }
+}
+
+.MessageInput {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 24px;
+  > div {
+    width: 100%;
+    position: relative;
+    padding: 24px 0px 0px;
+    > textarea {
+      outline: none;
+      width: 100%;
+      min-height: 88px;
+      background-color: transparent;
+      border-width: 0px 0px 1px;
+      border-top-style: initial;
+      border-right-style: initial;
+      border-left-style: initial;
+      border-top-color: initial;
+      border-right-color: initial;
+      border-left-color: initial;
+      border-image: initial;
+      overflow: auto;
+      margin: 0;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 28px;
+      letter-spacing: -0.02em;
+      resize: none;
+      border-bottom-style: solid;
+      border-bottom-color: var(--border-bottom-color, #d0d2d5);
+      color: var(--text-textarea, #2a2d30);
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+}
+
+.Label {
+  position: absolute;
+  left: 0px;
+  top: 16px;
+  cursor: pointer;
+  transition: 0.2s linear;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+  color: var(--text, #151515);
+}
+
+.LabelUp {
+  top: 4px;
+  letter-spacing: -0.01em;
+  font-size: 14px;
+  color: var(--text-gray, #929291);
+}
